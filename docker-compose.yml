@@ -1,0 +1,19 @@
+services:
+  certtracker:
+    image: python:3.13-slim
+    container_name: certtracker
+    user: "999:986"
+    working_dir: /app
+    command: ["python3", "app.py"]
+    volumes:
+      - /home/cert-tracker/app.py:/app/app.py:ro
+      - /home/cert-tracker/static:/app/static:ro
+      - /home/cert-tracker/data:/app/data
+      - /home/cert-tracker/uploads:/app/uploads
+    environment:
+      - CERTTRACKER_DATA_DIR=/app/data
+      - CERTTRACKER_UPLOAD_DIR=/app/uploads
+      - CERTTRACKER_PORT=8420
+    ports:
+      - "8420:8420"
+    restart: unless-stopped
