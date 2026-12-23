@@ -1,0 +1,9 @@
+# Personal data: database, certificate PDFs, logos
+data/
+uploads/
+
+# Python and local files
+__pycache__/
+*.pyc
+.env
+.DS_Store
