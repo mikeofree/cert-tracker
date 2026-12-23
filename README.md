@@ -4,6 +4,8 @@ Self-hosted certification expiry tracker with a web UI. Add your certs, see what
 
 Built with the Python standard library only. No authentication, so keep it on your local network.
 
+<img width="1374" height="934" alt="image" src="https://github.com/user-attachments/assets/e390d96d-e173-4c97-bb4a-2df4bc7f80ff" />
+
 ## Features
 
 - Color-coded countdown ring for each certification
@@ -66,8 +68,6 @@ cert-tracker/
 - To update Python, run `docker compose pull && docker compose up -d`.
 - To update the app, replace the files and run `docker compose restart`.
 - Back up `data/` and `uploads/` before updating.
-
-<img width="1374" height="934" alt="image" src="https://github.com/user-attachments/assets/e390d96d-e173-4c97-bb4a-2df4bc7f80ff" />
 
 <img width="1073" height="724" alt="image" src="https://github.com/user-attachments/assets/84c771b3-37a9-42a9-b7a3-ba1d6f2d842d" />
 
