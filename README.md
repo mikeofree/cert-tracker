@@ -1,50 +1,49 @@
 # CertTracker
 
-A small, self-hosted dashboard for tracking certification expiry dates,
-renewal links, and renewal groups (e.g. CompTIA's Continuing Education
-bundle). Built with **zero third-party dependencies** — Python standard
-library only — so there's nothing to patch except the base image/interpreter.
+A self-hosted dashboard for tracking certification expiry dates, renewal links and renewal groups. Built with the Python standard library only.
 
-## Run it (Docker, recommended)
+> **Warning:** There is no authentication. Don't expose port 8420 beyond your local network.
+
+## Features
+
+- Expiry tracking with renewal links
+- Renewal groups: renewing one cert updates the expiry date for the whole group
+- Certificate PDF and logo uploads for each cert
+
+## Quick start
+
+**Docker (recommended):**
 
 ```bash
 docker compose up -d
 ```
 
-Then open `http://<this-machine's-LAN-IP>:8420` from any device on your
-network.
+**Without Docker:**
 
-This does **not** build a custom image. `docker-compose.yml` bind-mounts
-`app.py` and `static/` straight into the official `python:3.13-slim` image
-and just runs the script. To patch, pull a newer base tag and restart —
-no rebuild step:
+```bash
+python3 app.py
+```
+
+Then open `http://<host-lan-ip>:8420`.
+
+## Updating
+
+No image build is required.
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
-Your data (`data/certtracker.db`) and uploads (`uploads/`) live in local
-folders next to the compose file, so they survive image updates.
+## Data
 
-## Run it (no Docker at all)
+| Location | Contents |
+|---|---|
+| `data/certtracker.db` | Database |
+| `uploads/<cert_id>/` | Certificate PDFs and logos |
 
-```bash
-python3 app.py
-```
+Both folders persist through image updates.
 
-Same script, same behavior — just runs directly on the host. Useful if you'd
-rather patch via your OS's normal update cycle (apt/dnf) instead of Docker.
+## Default certifications
 
-## Notes
-
-- **LAN-only, low-security-friction by design.** There's no authentication —
-  don't expose port 8420 beyond your local network.
-- **Seeded certs:** ITF+, A+, Network+, Security+ (grouped as "CompTIA CE"),
-  CCNA, JNCIA, AZ-800, AZ-801 — with names/issuers filled in but dates left
-  blank for you to add.
-- **Renewal groups:** editable from the Settings page. Renewing any cert in
-  a group immediately updates the expiry date on every other cert in that
-  group.
-- **Uploads:** each cert can have a certificate PDF and a logo image,
-  stored under `uploads/<cert_id>/`.
+ITF+, A+, Network+, Security+ (grouped as CompTIA CE), CCNA, JNCIA, AZ-800 and AZ-801. Dates are blank for you to fill in. Groups can be edited on the Settings page.
